@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Menu, X, Github, Linkedin, Mail } from "lucide-react";
+import { motion } from "motion/react";
 import { portfolioConfig } from "../config/portfolioConfig";
 import heroImage from "./../assets/heroImg.png";
 import aboutImage from "./../assets/aboutMe.png";
@@ -9,6 +10,7 @@ import TypingTech from "./TypingTech";
 
 export function Portfolio() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("home");
   const navigate = useNavigate();
   const {
     header,
@@ -21,6 +23,29 @@ export function Portfolio() {
     skillsTech,
     contact,
   } = portfolioConfig;
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const sections = ["home", "about", "projects", "skills", "contact"];
+
+      for (const section of sections) {
+        const element = document.getElementById(section);
+        if (!element) continue;
+
+        const rect = element.getBoundingClientRect();
+
+        if (rect.top <= 150 && rect.bottom >= 150) {
+          setActiveSection(section);
+          break;
+        }
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-pink-100 via-purple-100 to-orange-100">
@@ -46,24 +71,39 @@ export function Portfolio() {
                 </div>
               </div>
             </div>
-
             {/* Desktop Navigation */}
-            <nav className="hidden md:flex gap-2">
-              {navigation.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  className={`px-5 py-2 text-gray-800 rounded-full transition-colors font-medium ${
-                    item.href === "#home"
-                      ? "bg-orange-300 hover:bg-orange-400"
-                      : "hover:bg-white/50"
-                  }`}
-                >
-                  {item.label}
-                </a>
-              ))}
-            </nav>
+            <nav className="hidden md:flex gap-2 relative p-2 rounded-full">
+              {navigation.map((item) => {
+                const sectionId = item.href.replace("#", "");
 
+                return (
+                  <button
+                    key={item.href}
+                    onClick={() => {
+                      setActiveSection(sectionId);
+                      document
+                        .getElementById(sectionId)
+                        ?.scrollIntoView({ behavior: "smooth" });
+                    }}
+                    className="relative px-5 py-2 rounded-full font-medium text-gray-800"
+                  >
+                    {activeSection === sectionId && (
+                      <motion.div
+                        layoutId="nav-pill"
+                        className="absolute inset-0 bg-orange-300 rounded-full border-2 border-gray-700"
+                        transition={{
+                          type: "spring",
+                          stiffness: 500,
+                          damping: 35,
+                        }}
+                      />
+                    )}
+
+                    <span className="relative z-10">{item.label}</span>
+                  </button>
+                );
+              })}
+            </nav>
             {/* Mobile Menu Button */}
             <button
               className="md:hidden p-2"
@@ -405,18 +445,24 @@ export function Portfolio() {
           <div className="flex justify-center gap-4 mt-12">
             <a
               href={contact.github}
+              target="_blank"
+              rel="noopener noreferrer"
               className="w-12 h-12 bg-purple-300 rounded-full flex items-center justify-center hover:bg-purple-400 transition-colors shadow-md border-2 border-gray-700"
             >
               <Github className="w-5 h-5 text-white" />
             </a>
             <a
               href={contact.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
               className="w-12 h-12 bg-purple-300 rounded-full flex items-center justify-center hover:bg-purple-400 transition-colors shadow-md border-2 border-gray-700"
             >
               <Linkedin className="w-5 h-5 text-white" />
             </a>
             <a
-              href={contact.email}
+              href={`mailto:${contact.email}`}
+              target="_blank"
+              rel="noopener noreferrer"
               className="w-12 h-12 bg-purple-300 rounded-full flex items-center justify-center hover:bg-purple-400 transition-colors shadow-md border-2 border-gray-700"
             >
               <Mail className="w-5 h-5 text-white" />

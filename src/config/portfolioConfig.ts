@@ -179,9 +179,9 @@ I enjoy transforming complex problems into clean, performant and delightful user
   contact: {
     message:
       "Interested in collaborating or discussing opportunities? Feel free to reach out.",
-    email: "your.email@example.com",
-    github: "https://github.com/yourusername",
-    linkedin: "https://linkedin.com/in/shilpa-harithsa",
+    email: "shilpaharithsa6@gmail.com",
+    github: "https://github.com/chilli2k",
+    linkedin: "https://www.linkedin.com/in/shilpa-harithsa/",
   },
 
   footer: {
