@@ -114,17 +114,33 @@ export function Portfolio() {
           </div>
 
           {/* Mobile Navigation */}
+          {/* Mobile Navigation */}
           {mobileMenuOpen && (
             <nav className="md:hidden mt-4 flex flex-col gap-2 pb-4">
-              {navigation.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  className="px-4 py-2 text-gray-800 hover:bg-pink-300/50 rounded"
-                >
-                  {item.label}
-                </a>
-              ))}
+              {navigation.map((item) => {
+                const sectionId = item.href.replace("#", "");
+
+                return (
+                  <button
+                    key={item.href}
+                    onClick={() => {
+                      document
+                        .getElementById(sectionId)
+                        ?.scrollIntoView({ behavior: "smooth" });
+
+                      setActiveSection(sectionId);
+                      setMobileMenuOpen(false);
+                    }}
+                    className={`px-4 py-2 text-left rounded transition-colors ${
+                      activeSection === sectionId
+                        ? "bg-orange-300 font-medium"
+                        : "text-gray-800 hover:bg-pink-300/50"
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                );
+              })}
             </nav>
           )}
         </div>
